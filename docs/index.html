@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICE CDS Azure 출제동향 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* 상단 이동 버튼 스타일 */
+        .scroll-to-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(52, 152, 219, 0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+        }
+        
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: rgba(41, 128, 185, 0.9);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .test-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .test-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .nav-menu {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .nav-menu a {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: 500;
+        }
+        
+        .nav-menu a:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .category {
+            margin-bottom: 40px;
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .service-item {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-item:hover {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+            transform: translateX(5px);
+        }
+        
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .service-content {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .service-key {
+            background: #e8f4fd;
+            color: #1976d2;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .service-link {
+            display: inline-block;
+            color: #3498db;
+            text-decoration: none;
+            padding: 8px 15px;
+            background: #ecf0f1;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .service-link:hover {
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .frequency-high {
+            background: #ffebee;
+            border-left-color: #f44336;
+            position: relative;
+        }
+        
+        .frequency-high::before {
+            content: "출제빈도: 상";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #f44336;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+            
+            .test-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .test-link {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .category {
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+            
+            .category h2 {
+                font-size: 1.5rem;
+            }
+            
+            .service-item {
+                padding: 15px;
+            }
+            
+            .service-title {
+                font-size: 1.1rem;
+            }
+            
+            .service-content {
+                font-size: 1rem;
+            }
+            
+            .nav-menu a {
+                display: block;
+                margin: 5px 0;
+            }
+            .scroll-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: 15px;
+                right: 15px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin: 5px;
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .category {
+                padding: 15px;
+            }
+            
+            .service-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="scroll-to-top" onclick="scrollToTop()" title="맨 위로 이동">
+        ⬆
+    </button>
+    <div class="container">
+        <h1>KICE CDS Azure 출제동향 가이드</h1>
+        
+        <div class="test-links">
+            <a href="objective-test.html" class="test-link">📋 객관식 모의테스트</a>
+            <a href="essay-test.html" class="test-link">📝 서술형 모의테스트</a>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="#category1" onclick="scrollToCategory('category1')">기본 서비스 & 거버넌스</a>
+            <a href="#category2" onclick="scrollToCategory('category2')">네트워크 & 보안</a>
+            <a href="#category3" onclick="scrollToCategory('category3')">스토리지 & 데이터 관리</a>
+            <a href="#category4" onclick="scrollToCategory('category4')">컨테이너 & 애플리케이션</a>
+            <a href="#category5" onclick="scrollToCategory('category5')">운영 & 자동화</a>
+        </div>
+        
+        <div id="category1" class="category">
+            <h2>1. Azure 기본 서비스 & 거버넌스</h2>
+            
+            <div class="service-item">
+                <div class="service-title">1) Azure Resource RBAC Policy</div>
+                <div class="service-content">관리그룹 및 구독에 계층형 구조에 따른 사용자권한 제어</div>
+                <div class="service-key">관리그룹 → 구독 → RG → 리소스 스코프 구분</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/role-based-access-control/scope-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">2) Azure RBAC 이해</div>
+                <div class="service-content">Built-in Role, Role Group 활용</div>
+                <div class="service-key">그룹 단위 권한 할당</div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">3) 구독 할당 및 관리</div>
+                <div class="service-content">구독 생성, 소유자/참가자 역할 설정, 과금 단위 관리</div>
+                <div class="service-key">구독별 리소스 분리 및 관리 효율화</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/cost-management-billing/manage/create-subscription" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">4) Support VM OS SKU 및 Migration</div>
+                <div class="service-content">지원되는 OS SKU와 마이그레이션 시 고려사항</div>
+                <div class="service-key">SKU 변경 시 VM 재시작 필요 여부 확인</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/virtual-machines/windows/sizes" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">5) Migration from VMware</div>
+                <div class="service-content">Azure Migrate를 통한 VMware VM 마이그레이션 절차</div>
+                <div class="service-key">Discovery → Assessment → Migration 순서</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/migrate/migrate-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">6) CSP Global / Regional / Zonal 서비스</div>
+                <div class="service-content">Azure 서비스의 지역 가용성 범위 이해</div>
+                <div class="service-key">Global(전역), Regional(지역), Zonal(가용영역 단위) 구분</div>
+                <a href="https://learn.microsoft.com/en-us/azure/reliability/regions-nonregional-services" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">7) PaaS DBMS 특성 이해</div>
+                <div class="service-content">관리형 DB 서비스의 백업, 고가용성, 패치 자동화</div>
+                <div class="service-key">운영 부담 최소화, SLA 포함</div>
+                <a href="https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview?view=azuresql" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">8) Azure 자원 가용성 구성 특징</div>
+                <div class="service-content">서비스별 가용성 설계 방법</div>
+                <div class="service-key">서비스별 가용성 옵션과 구성 차이</div>
+                <a href="https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">9) Azure Durable Function</div>
+                <div class="service-content">장기 실행 워크플로우와 상태 관리를 위한 함수 실행 모델</div>
+                <div class="service-key">Orchestration, Activity, Entity 함수 패턴 이해</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/azure-functions/durable/durable-functions-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+        </div>
+        
+        <div id="category3" class="category">
+            <h2>2. 네트워크 & 보안</h2>
+            
+            <div class="service-item">
+                <div class="service-title">10) Azure Load Balancer 이해</div>
+                <div class="service-content">L4 기반 부하분산 서비스, Standard/Basic SKU 차이</div>
+                <div class="service-key">공용/사설 LB, HA Ports, Health Probe</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/load-balancer/load-balancer-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">11) Express Route 개념 및 SKU Tier</div>
+                <div class="service-content">온프레미스와 Azure 간 전용선 연결, SKU별 속도/기능 차이</div>
+                <div class="service-key">Local, Standard, Premium 옵션 비교</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/expressroute/expressroute-introduction" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">12) Azure Storage Account Private Endpoint 구성</div>
+                <div class="service-content">Storage 접근을 사설 네트워크로 제한</div>
+                <div class="service-key">공인 IP 없이 내부망에서만 접근 가능</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/common/storage-private-endpoints" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">13) Private Endpoint Network Policy 제어</div>
+                <div class="service-content">Private Endpoint 연결 시 NSG, UDR 정책 적용 제약 해제</div>
+                <div class="service-key">Network Policy 해제 후 제어 가능</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/private-link/disable-private-endpoint-network-policy?tabs=network-policy-portal" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">14) Azure Firewall 이해</div>
+                <div class="service-content">네트워크 보안 경계에서 트래픽 필터링, DNAT/SNAT 지원</div>
+                <div class="service-key">네트워크 규칙/애플리케이션 규칙 기반 제어</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/firewall/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">15) Network Security Group(NSG)</div>
+                <div class="service-content">서브넷/VM NIC 수준의 트래픽 제어</div>
+                <div class="service-key">Inbound/Outbound 규칙, 우선순위 기반 허용/차단</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/virtual-network/network-security-groups-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">16) VPN Gateway</div>
+                <div class="service-content">IPsec/IKE 기반 사이트 간 또는 P2S VPN 제공</div>
+                <div class="service-key">연결 유형(Route-based/Policy-based) 및 SKU 차이</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/vpn-gateway/vpn-gateway-about-vpngateways" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">17) GSLB (Global Server Load Balancing)</div>
+                <div class="service-content">지리적 위치 기반 DNS 라우팅 및 DR 구성</div>
+                <div class="service-key">Traffic Manager/Profile 기반 전역 부하분산</div>
+                <a href="https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+        </div>
+        
+        <div id="category2" class="category">
+            <h2>3. 스토리지 & 데이터 관리</h2>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">18) Azure Storage Account Tier 별 특성</div>
+                <div class="service-content">접근 패턴 기준 Hot / Cool / Archive 티어링, 라이프사이클 정책으로 자동 전환</div>
+                <div class="service-key">티어별 접근 패턴 최적화 및 자동 전환</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/blobs/access-tiers-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">19) Azure Storage Account Life Cycle Event 활용법</div>
+                <div class="service-content">Event 처리를 위한 구성방법, 데이터 유지관리 등 자동화 기능 이해</div>
+                <div class="service-key">Lifecycle 정책 + Event Grid로 업로드/삭제 후처리 및 보존 자동화</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/blobs/lifecycle-management-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">20) Azure Files 및 Private Endpoint</div>
+                <div class="service-content">SMB/NFS 프로토콜 지원, 사설 네트워크 접근</div>
+                <div class="service-key">File Share + Private Endpoint로 보안 강화</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/files/storage-files-introduction" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">21) Attached Disk 용량 변경 시 OS 재기동 여부</div>
+                <div class="service-content">Managed Disk 크기 확장 시 OS 레벨 처리 방식</div>
+                <div class="service-key">데이터 디스크 확장 시 재부팅 불필요, OS 디스크는 상황에 따라 필요</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/virtual-machines/resize-os-disk-gpt-partition" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">22) Blob Storage Event Grid 연동</div>
+                <div class="service-content">Blob 업로드/삭제 시 Event Grid를 통해 서버리스 이벤트 처리</div>
+                <div class="service-key">Event Subscription으로 실시간 트리거 처리</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/blobs/storage-blob-event-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">23) Storage 계정 복제 옵션</div>
+                <div class="service-content">LRS, ZRS, GRS, RA-GRS, GZRS, RA-GZRS 옵션 이해</div>
+                <div class="service-key">복제 레벨에 따른 데이터 내구성 및 가용성 차이</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/common/storage-redundancy" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">24) Storage 계정 방화벽 구성</div>
+                <div class="service-content">허용된 네트워크에서만 접근 가능하도록 제한</div>
+                <div class="service-key">특정 VNet/Subnet 또는 IP 범위만 허용</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/storage/common/storage-network-security" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+        </div>
+        
+        <div id="category4" class="category">
+            <h2>4. 컨테이너 & 애플리케이션 서비스</h2>
+            
+            <div class="service-item">
+                <div class="service-title">25) Azure Kubernetes Service(AKS) 기본 개념</div>
+                <div class="service-content">Managed Kubernetes 환경에서의 클러스터 운영</div>
+                <div class="service-key">Master 관리형, Node 풀 구성, Azure CNI/Overlay 선택</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/aks/intro-kubernetes" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">26) AKS Node Pool 관리</div>
+                <div class="service-content">Node Pool 추가/삭제, VM SKU 변경, OS 업그레이드</div>
+                <div class="service-key">워크로드 유형별 전용 Node Pool 운영</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/aks/use-multiple-node-pools" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">27) Pod Disruption Budget(PDB)</div>
+                <div class="service-content">계획된 중단 시 Pod 최소 가동 수 보장</div>
+                <div class="service-key">maxUnavailable, minAvailable 설정</div>
+                <a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">28) 컨테이너 QoS Class 컨트롤</div>
+                <div class="service-content">Kubernetes에서 Pod의 자원 요청/제한에 따른 QoS Class</div>
+                <div class="service-key">Guaranteed / Burstable / BestEffort 차이</div>
+                <a href="https://kubernetes.io/docs/tasks/configure-pod-container/quality-service-pod/" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">29) Docker Image 분할 및 병합</div>
+                <div class="service-content">이미지 Layer 최적화 및 멀티스테이지 빌드</div>
+                <div class="service-key">빌드 단계 최소화, 이미지 크기 감소</div>
+                <a href="https://docs.docker.com/build/building/multi-stage/" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">30) AKS Ingress Controller</div>
+                <div class="service-content">HTTP/HTTPS 트래픽 라우팅, 인증서 적용</div>
+                <div class="service-key">NGINX/AGIC 기반 Ingress 구성</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/aks/ingress-basic" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">31) Scale In/Out 시 Ingress 연결 끊김 해결</div>
+                <div class="service-content">Pod 축소 시 세션 유지 보장</div>
+                <div class="service-key">proxy-next-upstream, session-affinity 설정</div>
+                <a href="https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">32) Azure Container Apps</div>
+                <div class="service-content">서버리스 컨테이너 플랫폼</div>
+                <div class="service-key">Autoscaling, Dapr 연동, Revision 기반 배포</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/container-apps/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">33) Azure Web App for Containers</div>
+                <div class="service-content">PaaS 기반 컨테이너 호스팅</div>
+                <div class="service-key">CI/CD 통합, 환경변수 관리</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/app-service/quickstart-custom-container" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+        </div>
+        
+        <div id="category5" class="category">
+            <h2>5. 운영 & 자동화</h2>
+            
+            <div class="service-item">
+                <div class="service-title">34) Azure Monitor</div>
+                <div class="service-content">리소스 성능, 로그, 알림 통합 모니터링</div>
+                <div class="service-key">Metrics, Logs, Alerts, Workbooks</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/azure-monitor/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">35) Log Analytics Workspace</div>
+                <div class="service-content">Azure Monitor 로그 데이터 저장/분석 공간</div>
+                <div class="service-key">Kusto Query Language(KQL) 활용</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/azure-monitor/logs/log-analytics-workspace-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">36) Azure Policy</div>
+                <div class="service-content">리소스 배포/구성 규정 준수 관리</div>
+                <div class="service-key">정책 정의/할당, 준수 상태 모니터링</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/governance/policy/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">37) Azure Blueprints</div>
+                <div class="service-content">거버넌스 패턴 템플릿화</div>
+                <div class="service-key">정책/역할/ARM 템플릿 일괄 배포</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/governance/blueprints/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">38) Azure Automation</div>
+                <div class="service-content">Runbook 기반 자동화 작업 실행</div>
+                <div class="service-key">PowerShell/Python 스크립트 자동 실행</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/automation/automation-intro" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">39) Azure DevOps Pipeline</div>
+                <div class="service-content">CI/CD 자동화 구현</div>
+                <div class="service-key">YAML 기반 파이프라인 구성</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/devops/pipelines/get-started/what-is-azure-pipelines" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">40) GitHub Actions</div>
+                <div class="service-content">GitHub 저장소 기반 워크플로우 자동화</div>
+                <div class="service-key">Event 기반 Job 실행</div>
+                <a href="https://docs.github.com/actions" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">41) Azure Functions</div>
+                <div class="service-content">이벤트 기반 서버리스 코드 실행</div>
+                <div class="service-key">Consumption/ Premium/ Dedicated 플랜 차이</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/azure-functions/functions-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">42) Azure Durable Function (운영 관점)</div>
+                <div class="service-content">장기 실행 프로세스 모니터링 및 재시작 제어</div>
+                <div class="service-key">Checkpoint 기반 복구, Timer Trigger</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/azure-functions/durable/durable-functions-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">43) Azure Key Vault</div>
+                <div class="service-content">비밀/인증서/키 보관</div>
+                <div class="service-key">RBAC, 방화벽 통합 제어</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/key-vault/general/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">44) Azure Bastion</div>
+                <div class="service-content">브라우저 기반 VM 접속</div>
+                <div class="service-key">공인 IP 없이 RDP/SSH 지원</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/bastion/bastion-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">45) Managed Identity</div>
+                <div class="service-content">코드 내 자격증명 없이 Azure 리소스 인증</div>
+                <div class="service-key">System/User Assigned 구분</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/active-directory/managed-identities-azure-resources/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">46) Azure Arc</div>
+                <div class="service-content">온프레미스/다른 클라우드 리소스 Azure 통합 관리</div>
+                <div class="service-key">Arc-enabled Server/Kubernetes</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/azure-arc/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">47) Update Management</div>
+                <div class="service-content">VM OS 업데이트 스케줄링</div>
+                <div class="service-key">패치 컴플라이언스 모니터링</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/automation/update-management/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">48) Application Gateway</div>
+                <div class="service-content">L7 부하분산 및 WAF 제공</div>
+                <div class="service-key">Path 기반 라우팅, SSL 종료</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/application-gateway/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">49) Container Registry</div>
+                <div class="service-content">Docker 이미지 저장/관리</div>
+                <div class="service-key">Geo-replication, Content Trust</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/container-registry/container-registry-intro" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item frequency-high">
+                <div class="service-title">50) Traffic Manager</div>
+                <div class="service-content">DNS 기반 글로벌 부하분산</div>
+                <div class="service-key">라우팅 메서드(Priority, Weighted, Performance 등)</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/traffic-manager/traffic-manager-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">51) Azure Service Bus</div>
+                <div class="service-content">메시지 큐 기반 비동기 통신</div>
+                <div class="service-key">Queue/Topic 구분, FIFO 보장</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/service-bus-messaging/service-bus-messaging-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">52) Event Grid</div>
+                <div class="service-content">이벤트 라우팅 서비스</div>
+                <div class="service-key">Pub-Sub 모델, 고가용성 이벤트 전달</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/event-grid/overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-title">53) Logic Apps</div>
+                <div class="service-content">시각적 워크플로우 자동화</div>
+                <div class="service-key">다양한 커넥터 제공, 서버리스 과금 모델</div>
+                <a href="https://learn.microsoft.com/ko-kr/azure/logic-apps/logic-apps-overview" class="service-link" target="_blank">공식 문서 보기</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToCategory(categoryId) {
+            document.getElementById(categoryId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
